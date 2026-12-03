@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 import { getFilmByIdUrl } from "../api/endpoints";
+import { useApp } from "../context/AppContext";
 
 function formatDuration(minutes) {
   const total = Number(minutes);
@@ -12,6 +13,8 @@ function formatDuration(minutes) {
 
 export default function FilmDetailsPage() {
   const { id } = useParams();
+  const { isInWatchlist, toggleWatchlist } = useApp();
+
   const [film, setFilm] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -58,6 +61,8 @@ export default function FilmDetailsPage() {
       </section>
     );
   }
+
+  const saved = isInWatchlist(film.id);
 
   return (
     <section>
@@ -110,8 +115,12 @@ export default function FilmDetailsPage() {
 
           <p className="details-description">{film.description}</p>
 
-          <button type="button" className="btn-watch details-btn">
-            🎬 Хочу подивитись
+          <button
+            type="button"
+            className={`btn-watch details-btn ${saved ? "btn-watch--saved" : ""}`}
+            onClick={() => toggleWatchlist(film)}
+          >
+            {saved ? "✓ У списку" : "+ Хочу подивитись"}
           </button>
         </div>
       </div>

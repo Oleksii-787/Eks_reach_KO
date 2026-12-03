@@ -1,6 +1,15 @@
-import { Link, NavLink, Outlet } from "react-router";
+import { Link, NavLink, Outlet, useNavigate } from "react-router";
+import { useApp } from "../context/AppContext";
 
 export default function Layout() {
+  const { user, logout, watchlist } = useApp();
+  const navigate = useNavigate();
+
+  function handleLogout() {
+    logout();
+    navigate("/");
+  }
+
   return (
     <div className="app">
       <header className="header">
@@ -14,11 +23,21 @@ export default function Layout() {
               Фільми
             </NavLink>
             <NavLink to="/watchlist" className="nav-link">
-              Хочу подивитись <span className="badge">0</span>
+              Хочу подивитись <span className="badge">{watchlist.length}</span>
             </NavLink>
-            <NavLink to="/login" className="nav-link">
-              Увійти
-            </NavLink>
+
+            {user ? (
+              <div className="user-box">
+                <span className="user-name">{user.name}</span>
+                <button type="button" className="btn-logout" onClick={handleLogout}>
+                  Вийти
+                </button>
+              </div>
+            ) : (
+              <NavLink to="/login" className="nav-link">
+                Увійти
+              </NavLink>
+            )}
           </nav>
         </div>
       </header>
