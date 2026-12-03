@@ -241,3 +241,88 @@ body {
 .btn-watch:hover {
   background-color: #095252;
 }
+
+.details-card {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.details-poster-wrap {
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #e5e7eb;
+}
+
+.details-poster {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.details-title {
+  font-size: 28px;
+  color: #111827;
+  margin-bottom: 4px;
+}
+
+.details-subtitle {
+  font-size: 15px;
+  color: #6b7280;
+  margin-bottom: 18px;
+}
+
+.details-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 14px;
+  background-color: #f9fafb;
+  border-radius: 10px;
+  border: 1px solid #f3f4f6;
+}
+
+.meta-row {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.meta-row dt {
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.meta-row dd {
+  color: #111827;
+  font-weight: 600;
+}
+
+.details-description {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #374151;
+  margin-bottom: 20px;
+}
+
+.details-btn {
+  width: auto;
+  padding: 10px 18px;
+}
+
+@media (max-width: 720px) {
+  .details-card {
+    grid-template-columns: 1fr;
+  }
+
+  .details-poster-wrap {
+    max-width: 260px;
+  }
+}
