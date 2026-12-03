@@ -1,3 +1,145 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: #f4f7f6;
+  color: #1f2937;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.header-inner {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-link {
+  padding: 6px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: #4b5563;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.nav-link.active {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.badge {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background-color: #0d6e6e;
+  color: #ffffff;
+  font-size: 12px;
+}
+
+.main {
+  padding: 28px 0 48px;
+}
+
+.page-title {
+  font-size: 26px;
+  margin-bottom: 16px;
+  color: #111827;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: #0d6e6e;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.filters-panel {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 180px;
+}
+
+.filter-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.filter-control {
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #111827;
+  background-color: #ffffff;
+}
+
+.filter-control:focus {
+  outline: none;
+  border-color: #0d6e6e;
+}
+
+.btn-reset {
+  height: 38px;
+  padding: 0 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #374151;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-reset:hover {
+  background-color: #f3f4f6;
+}
+
 .status-text {
   color: #4b5563;
   font-size: 16px;
